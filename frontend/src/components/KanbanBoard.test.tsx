@@ -1,8 +1,13 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { afterEach, vi } from "vitest";
 import { KanbanBoard } from "@/components/KanbanBoard";
 
 const getFirstColumn = () => screen.getAllByTestId(/column-/i)[0];
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 describe("KanbanBoard", () => {
   it("renders five columns", () => {

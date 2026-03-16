@@ -1,20 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --accent-yellow: #ecad0a;
-  --primary-blue: #209dd7;
-  --secondary-purple: #753991;
-  --navy-dark: #032147;
-  --gray-text: #888888;
-  --surface: #f7f8fb;
-  --surface-strong: #ffffff;
-  --stroke: rgba(3, 33, 71, 0.08);
-  --shadow: 0 18px 40px rgba(3, 33, 71, 0.12);
+  --accent-coral: #e56c49;
+  --accent-gold: #d6aa37;
+  --accent-mint: #3fa08c;
+  --accent-sky: #2b86c5;
+  --ink-strong: #162033;
+  --ink-soft: #5f6778;
+  --surface: #f4efe6;
+  --surface-elevated: rgba(255, 252, 246, 0.78);
+  --surface-strong: #fffdf8;
+  --surface-panel: rgba(255, 248, 238, 0.94);
+  --stroke: rgba(22, 32, 51, 0.1);
+  --stroke-strong: rgba(22, 32, 51, 0.18);
+  --shadow: 0 24px 70px rgba(27, 34, 48, 0.12);
+  --shadow-soft: 0 14px 30px rgba(27, 34, 48, 0.08);
 }
 
 @theme inline {
   --color-background: var(--surface);
-  --color-foreground: var(--navy-dark);
+  --color-foreground: var(--ink-strong);
   --font-sans: var(--font-body);
 }
 
@@ -23,12 +28,24 @@
 }
 
 body {
-  background: var(--surface);
-  color: var(--navy-dark);
+  background:
+    radial-gradient(circle at top left, rgba(229, 108, 73, 0.2), transparent 28%),
+    radial-gradient(circle at right 12%, rgba(63, 160, 140, 0.18), transparent 30%),
+    linear-gradient(180deg, #fbf7ef 0%, #f4efe6 48%, #efe7dc 100%);
+  color: var(--ink-strong);
   font-family: var(--font-body), "Segoe UI", sans-serif;
   margin: 0;
+  min-height: 100vh;
 }
 
 .font-display {
   font-family: var(--font-display), "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(43, 134, 197, 0.18);
+}
+
+* {
+  scrollbar-color: rgba(22, 32, 51, 0.25) transparent;
 }
